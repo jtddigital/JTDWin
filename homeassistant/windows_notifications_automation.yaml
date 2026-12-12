@@ -1,0 +1,51 @@
+# Home Assistant automation: Windows notification -> iPhone
+#
+# How to add it:
+#   Settings > Automations & Scenes > Create automation > Create new automation
+#   > three-dot menu > Edit in YAML > paste this file > Save.
+#
+# Then change these two things:
+#   1. webhook_id: use the same value as "WebhookId" in windows/config.json.
+#      Treat it like a password: anyone who knows it can send you notifications.
+#   2. notify.mobile_app_YOUR_IPHONE: your phone's notify action. To find it, go to
+#      Developer tools > Actions and type "notify.mobile_app".
+#
+# The Windows script sends JSON like this:
+#   { "app": "Microsoft Teams", "title": "Jane Doe", "body": "Got a minute?",
+#     "computer": "DESKTOP-1", "idle_seconds": 412, "timestamp": "...", "id": 123 }
+
+alias: Forward Windows notifications to iPhone
+description: Pushes notifications sent by the JTDWin forwarder on to the iPhone.
+mode: queued
+max: 25
+triggers:
+  - trigger: webhook
+    webhook_id: windows-notifications-CHANGE-ME-to-something-random
+    allowed_methods:
+      - POST
+    # true = only accept from your home network. If your PC is a laptop that
+    # also needs to forward from outside your home, set this to false and use
+    # your external or Nabu Casa URL in config.json.
+    local_only: true
+conditions: []
+  # Optional: forward only when you've been away from the keyboard for 2+ minutes.
+  # To turn it on, change "conditions: []" above to "conditions:" and
+  # remove the "#" from the next two lines.
+  # - condition: template
+  #   value_template: "{{ trigger.json.idle_seconds | int(0) >= 120 }}"
+actions:
+  - action: notify.mobile_app_YOUR_IPHONE
+    data:
+      title: "{{ trigger.json.app | default('Windows') }}"
+      message: >-
+        {% set t = trigger.json.title | default('') %}
+        {% set b = trigger.json.body | default('') %}
+        {% if t and b %}{{ t }}: {{ b }}{% elif t or b %}{{ t }}{{ b }}{% else %}New notification{% endif %}
+      data:
+        push:
+          # Groups notifications by app on the iPhone lock screen.
+          thread-id: "{{ trigger.json.app | default('Windows') }}"
+          # Make incoming calls and meeting reminders break through Focus modes.
+          interruption-level: >-
+            {% set text = (trigger.json.title | default('') ~ ' ' ~ trigger.json.body | default('')) | lower %}
+            {{ 'time-sensitive' if ('call' in text or 'meeting' in text or 'starting' in text) else 'active' }}

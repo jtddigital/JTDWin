@@ -1,0 +1,12 @@
+{
+  "HomeAssistantUrl": "http://homeassistant.local:8123",
+  "WebhookId": "windows-notifications-CHANGE-ME-to-something-random",
+  "PollIntervalSeconds": 2,
+
+  "IncludeApps": [],
+  "ExcludeApps": ["Windows Security", "Snipping Tool"],
+
+  "OnlyWhenIdleSeconds": 0,
+
+  "LogPath": "%LOCALAPPDATA%\\JTDWin\\forwarder.log"
+}
