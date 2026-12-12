@@ -32,11 +32,16 @@ the scripts use the built-in Windows PowerShell 5.1.
 
 ### 2. Windows
 
-1. Copy the `windows` folder to the PC, for example to `C:\JTDWin\windows`.
+1. Download it: open PowerShell on the PC and paste this. It puts everything in
+   `%USERPROFILE%\JTDWin` and opens `config.json` in Notepad. Run it again any time to
+   update; your `config.json` is kept.
+   ```powershell
+   irm https://raw.githubusercontent.com/jtddigital/JTDWin/claude/sharp-volta-fyq9mc/Get-JTDWin.ps1 | iex
+   ```
 2. **Allow notification access:** Settings → Privacy & security → **Notifications** →
    turn on *Let apps access your notifications*. If your build also shows a switch for
    desktop apps, turn that on too.
-3. Copy `config.example.json` to `config.json` and set:
+3. In `config.json` (step 1 created it from `config.example.json`), set:
    - `HomeAssistantUrl`: for example `http://homeassistant.local:8123` or `http://192.168.1.50:8123`
    - `WebhookId`: the same ID you used in Home Assistant
 4. Open a PowerShell window in that folder and send a test notification:
