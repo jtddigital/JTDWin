@@ -1,1 +1,5 @@
 windows/config.json
+teams-popup/logs/
+teams-popup/signature.json
+teams-popup/snapshot.json
+__pycache__/

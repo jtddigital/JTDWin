@@ -97,6 +97,10 @@ office zone".
 - **Calls and meetings:** if the text contains "call", "meeting" or "starting", the
   automation marks the push *time-sensitive*, so it breaks through iPhone Focus modes.
 - Notifications already present when the forwarder starts are not resent.
+- **Teams "built-in" popups:** if Teams is set to its own notification style, its popups
+  never reach the notification center, so this forwarder can't see them. Use the
+  detector in [`teams-popup/`](teams-popup/README.md), which watches Teams' windows directly
+  and sends to the same Home Assistant webhook.
 - **Teams-only alternative:** the Teams iPhone app can notify you itself. In the Teams
   mobile app → Settings → Notifications, turn off the option that blocks notifications
   while you're active on desktop. The wording differs between versions.
